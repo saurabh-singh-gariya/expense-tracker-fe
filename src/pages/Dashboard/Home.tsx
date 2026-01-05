@@ -1,0 +1,14 @@
+import React from "react";
+import DashboardLayout from "../../components/Layout/DashboardLayout";
+
+const Home = () => {
+  return (
+    <DashboardLayout activeMenu={"Dashboard"}>
+      <div className="my-5 auto">
+        Home
+      </div>
+    </DashboardLayout>
+  );
+};
+
+export default Home;
