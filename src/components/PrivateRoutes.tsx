@@ -4,7 +4,11 @@ import type { RootState } from "../store/store";
 import { Navigate } from "react-router-dom";
 import DashboardShimmer from "./DashboardShimmer";
 
-const PrivateRoutes = ({ children }) => {
+interface PrivateRoutesProps {
+  children: React.ReactNode;
+}
+
+const PrivateRoutes = ({ children }: PrivateRoutesProps) => {
   const { isAuthenticated, checkingAuth } = useSelector(
     (state: RootState) => state.auth
   );

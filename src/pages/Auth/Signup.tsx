@@ -1,12 +1,13 @@
 import React, { useState } from "react";
-import AuthLayout from "../../components/Layout/AuthLayout";
-import Input from "../../components/Inputs/Input";
-import { validateEmail, validatePassword } from "../../utils/helper";
-import { FaInfoCircle } from "react-icons/fa";
-import ProfilePictureUpload from "../../components/Inputs/ProfilePictureUpload";
-import { Link, useNavigate } from "react-router-dom";
-import { signupUser, uploadImage } from "../../api/userApi";
 import { toast } from "react-toastify";
+import { FaInfoCircle } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+
+import Input from "../../components/Inputs/Input";
+import { validateEmail, validatePassword } from "../../utils/helper"; 
+import { signupUser, uploadImage } from "../../api/userApi";
+import ProfilePictureUpload from "../../components/Inputs/ProfilePictureUpload";
+import AuthLayout from "../../components/Layout/AuthLayout";
 
 const Signup = () => {
   const [fullName, setFullName] = useState("");
@@ -18,7 +19,7 @@ const Signup = () => {
 
   const navigate = useNavigate();
 
-  const handleSignup = async (e) => {
+  const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!fullName || !email || !password || !confirmPassword) {
@@ -61,21 +62,27 @@ const Signup = () => {
       toast.success("Signup successful! Please log in.");
       navigate("/login");
       // Handle successful signup (e.g., redirect or show a success message)
-    } catch (error: any) {
+    } catch (error: unknown) {
       setError("Signup failed. Please try again.");
-      const apiError =
-        error?.response?.data?.message ||
-        error?.response?.data ||
-        "Signup failed. Please try again.";
-      toast.error(apiError);
+      // Type-safe error handling
+      let errorMessage = "Signup failed. Please try again.";
+      if (error && typeof error === 'object' && 'response' in error) {
+        const apiError = error as { response?: { data?: { message?: string } | string } };
+        if (typeof apiError.response?.data === 'string') {
+          errorMessage = apiError.response.data;
+        } else if (apiError.response?.data && typeof apiError.response.data === 'object') {
+          errorMessage = apiError.response.data.message || errorMessage;
+        }
+      }
+      toast.error(errorMessage);
     }
   };
 
   return (
     <AuthLayout>
       <div className="lg:w-[100%] h-auto mt-10 md:mt-0 flex flex-col justify-center md:h-full">
-        <h3 className="text-xl font-semibold text-black">Create an Account</h3>
-        <p className="text-xs text-slate-700 mt-[5px] mb-6">
+        <h3 className="text-xl font-semibold text-black dark:text-white">Create an Account</h3>
+        <p className="text-xs text-slate-700 dark:text-gray-400 mt-[5px] mb-6">
           Join us today by entering your details below.
         </p>
 
@@ -132,13 +139,13 @@ const Signup = () => {
             />
           </div>
 
-          {error && <p className="text-red-500 text-xs mt-2">{error}</p>}
+          {error && <p className="text-red-500 dark:text-red-400 text-xs mt-2">{error}</p>}
 
           <button type="submit" className=" btn-primary">
             SIGN UP
           </button>
 
-          <p className="text-[13px] text-slate-800 mt-3">
+          <p className="text-[13px] text-slate-800 dark:text-gray-300 mt-3">
             Already have an Account?
             <Link
               to="/login"
@@ -159,14 +166,14 @@ const PasswordTooltip = () => {
   return (
     <div className="relative inline-block">
       <FaInfoCircle
-        className="text-gray-400 hover:text-gray-600 cursor-pointer text-sm"
+        className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-400 cursor-pointer text-sm transition-colors"
         onMouseEnter={() => setIsVisible(true)}
         onMouseLeave={() => setIsVisible(false)}
       />
 
       {isVisible && (
         <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 z-10">
-          <div className="bg-gray-800 text-white text-xs rounded-lg p-3 shadow-lg w-64">
+          <div className="bg-gray-800 dark:bg-gray-700 text-white dark:text-gray-100 text-xs rounded-lg p-3 shadow-lg dark:shadow-gray-900/50 w-64 transition-colors">
             <div className="font-semibold mb-2">Password Requirements:</div>
             <ul className="space-y-1">
               <li>• At least 8 characters long</li>
@@ -177,7 +184,7 @@ const PasswordTooltip = () => {
             </ul>
             {/* Tooltip arrow */}
             <div className="absolute top-full left-1/2 transform -translate-x-1/2">
-              <div className="border-4 border-transparent border-t-gray-800"></div>
+              <div className="border-4 border-transparent border-t-gray-800 dark:border-t-gray-700"></div>
             </div>
           </div>
         </div>

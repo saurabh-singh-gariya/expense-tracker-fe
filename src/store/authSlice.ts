@@ -1,9 +1,9 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { getUserInfo, loginUser } from "../api/userApi";
-import type { LoginPayload } from "../types/type";
+import type { LoginPayload, User } from "../types/type";
 
 interface AuthState {
-  user: any;
+  user: User | null;
   isAuthenticated: boolean;
   error: string | null;
   loading: boolean;

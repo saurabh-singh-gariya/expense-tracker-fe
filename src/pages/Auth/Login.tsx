@@ -35,16 +35,25 @@ const Login = () => {
     }
   }, [error]);
 
-  const handleLoginSubmit = async (e) => {
+  const handleLoginSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    // Validate email format if email is provided
     if (email && !validateEmail(email)) {
       setFormError("Please enter a valid email address.");
       return;
     }
 
-    if (!password && password.length < 8) {
-      setFormError("Please enter a valid password.");
+    // Validate password length if password is provided
+    // Note: We check password exists AND length, not OR
+    if (password && password.length < 8) {
+      setFormError("Password must be at least 8 characters.");
+      return;
+    }
+
+    // Check if required fields are filled
+    if (!email || !password) {
+      setFormError("Please fill in all fields.");
       return;
     }
 
@@ -59,8 +68,8 @@ const Login = () => {
   return (
     <AuthLayout>
       <div className="lg:w-[70%] h-3/4 md:h-full flex flex-col justify-center">
-        <h3 className="text-xl font-semibold text-black">Welcome Back!</h3>
-        <p className="text-xs text-slate-700 mt-[5px] mb-6">
+        <h3 className="text-xl font-semibold text-black dark:text-white">Welcome Back!</h3>
+        <p className="text-xs text-slate-700 dark:text-gray-400 mt-[5px] mb-6">
           Please enter your details to log in.
         </p>
 
@@ -88,7 +97,7 @@ const Login = () => {
           />
 
           {formError && (
-            <p className="text-red-500 text-xs mt-2">{formError}</p>
+            <p className="text-red-500 dark:text-red-400 text-xs mt-2">{formError}</p>
           )}
 
           {/* //if loading show spinner on button and disable it */}
@@ -104,7 +113,7 @@ const Login = () => {
             )}
           </button>
 
-          <p className="text-[13px] text-slate-800 mt-3">
+          <p className="text-[13px] text-slate-800 dark:text-gray-300 mt-3">
             Don't have an Account?
             <Link
               to="/signup"

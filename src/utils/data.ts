@@ -3,6 +3,8 @@ import {
   LuLayoutDashboard,
   LuLogOut,
   LuWalletMinimal,
+  LuTrendingUp,
+  LuHistory,
 } from "react-icons/lu";
 
 export const SIDE_MENU_OPTIONS = [
@@ -23,6 +25,18 @@ export const SIDE_MENU_OPTIONS = [
     label: "Expenses",
     icon: LuHandCoins,
     path: "/expenses",
+  },
+  {
+    id: "04",
+    label: "Investments",
+    icon: LuTrendingUp,
+    path: "/investments",
+  },
+  {
+    id: "05",
+    label: "History",
+    icon: LuHistory,
+    path: "/history",
   },
   {
     id: "06",

@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { getRefreshToken } from "./userApi";
 
 const axiosInstance = axios.create({
-  baseURL: import.meta.env.REACT_API_BASE_URL || "http://localhost:8080/api",
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api",
   withCredentials: true,
 });
 
@@ -24,9 +24,15 @@ axiosInstance.interceptors.request.use(
 );
 
 let isRefreshing = false;
-let failedQueue: any[] = [];
 
-const processQueue = (error, token: string | null = null) => {
+interface QueuedRequest {
+  resolve: (token: string | null) => void;
+  reject: (error: unknown) => void;
+}
+
+let failedQueue: QueuedRequest[] = [];
+
+const processQueue = (error: unknown, token: string | null = null) => {
   failedQueue.forEach((prom) => {
     if (error) {
       prom.reject(error);

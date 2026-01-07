@@ -4,12 +4,17 @@ import type { RootState } from "../../store/store";
 import Navbar from "./Navbar";
 import SideMenu from "./SideMenu";
 
-const DashboardLayout = ({ children, activeMenu }) => {
+interface DashboardLayoutProps {
+  children: React.ReactNode;
+  activeMenu: string;
+}
+
+const DashboardLayout = ({ children, activeMenu }: DashboardLayoutProps) => {
   const { user, isAuthenticated } = useSelector(
     (state: RootState) => state.auth
   );
   return (
-    <div className="">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <Navbar activeMenu={activeMenu} />
 
       {isAuthenticated && user && (

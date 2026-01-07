@@ -45,7 +45,7 @@ const ProfilePictureUpload: React.FC<ProfilePictureUploadProps> = ({
   return (
     <div className="flex justify-center mb-6">
       <div className="relative">
-        <div className="w-20 h-20 rounded-full border-1 border-primary overflow-hidden bg-purple-100 flex items-center justify-center">
+        <div className="w-20 h-20 rounded-full border-1 border-primary overflow-hidden bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center transition-colors">
           {previewUrl ? (
             <img
               src={previewUrl}
